@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Web Security Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Mini Web Security Scanner</h1>
+            <p>Basic Website Security Assessment</p>
+        </header>
+
+        <section class="scanner-box">
+
+            <h2>Scan a Website</h2>
+
+            <form method="POST">
+
+                <input
+                    type="url"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <button type="submit">Scan Website</button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        {% if results %}
+
+        <section class="results">
+
+            <h2>Scan Results</h2>
+
+            <div class="card">
+
+                <h3>Website Information</h3>
+
+                <p>
+                    <strong>URL:</strong>
+                    {{ results.scan.url }}
+                </p>
+
+                <p>
+                    <strong>Final URL:</strong>
+                    {{ results.scan.final_url }}
+                </p>
+
+                <p>
+                    <strong>Status Code:</strong>
+                    {{ results.scan.status_code }}
+                </p>
+
+                <p>
+                    <strong>Response Time:</strong>
+                    {{ results.scan.response_time }} seconds
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Security Header Analysis</h3>
+
+                {% for item in results.headers %}
+
+                    <div class="result-item">
+
+                        <strong>{{ item.header }}</strong>
+
+                        <span class="{{ 'present' if item.status == 'Present' else 'missing' }}">
+                            {{ item.status }}
+                        </span>
+
+                        <p>{{ item.description }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Cookie Security Analysis</h3>
+
+                {% if results.cookies %}
+
+                    {% for cookie in results.cookies %}
+
+                        <div class="cookie-item">
+
+                            <h4>{{ cookie.cookie_name }}</h4>
+
+                            {% for attribute, value in cookie.attributes.items() %}
+
+                                <p>
+                                    <strong>{{ attribute }}:</strong>
+                                    {{ value }}
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No cookies were found in the response.</p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+
+                <h3>Response Headers</h3>
+
+                {% for name, value in results.scan.headers.items() %}
+
+                    <p>
+                        <strong>{{ name }}:</strong>
+                        {{ value }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+<form method="POST" action="/download-report">
+
+    <input
+        type="hidden"
+        name="url"
+        value="{{ results.scan.url }}"
+    >
+
+    <button type="submit">
+        Download Security Report (PDF)
+    </button>
+
+</form>
+
+
+        {% endif %}
+
+        <footer>
+            <p>Mini Web Security Scanner | Learning Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
