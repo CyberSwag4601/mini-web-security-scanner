@@ -53,7 +53,7 @@ mini-web-security-scanner/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/mini-web-security-scanner.git
+   git clone https://github.com/CyberSwag4601/mini-web-security-scanner.git
    ```
 
 2. Navigate to the project:
@@ -71,7 +71,7 @@ mini-web-security-scanner/
 4. Activate the environment on Windows:
 
    ```bash
-   venv\Scripts\activate
+   source venv\Scripts\activate
    ```
 
 5. Install dependencies:
