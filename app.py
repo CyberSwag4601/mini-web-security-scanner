@@ -24,7 +24,7 @@ def home():
 
         if (
             parsed_url.scheme not in ["http", "https"]
-            or not parsed_url.hostname != "example.com"
+            or parsed_url.hostname != "example.com"
             or parsed_url.username
             or parsed_url.password
         ):
